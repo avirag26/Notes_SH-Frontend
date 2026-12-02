@@ -1,7 +1,8 @@
 import axios, { AxiosError, type AxiosInstance, type AxiosRequestConfig, type InternalAxiosRequestConfig } from "axios";
 
 /** Backend origin, used for direct file transfers and public images (avatars). */
-export const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/$/, "");
+// Inlined at build time via `env` in next.config.ts.
+export const API_ORIGIN = (process.env.NEXT_API_URL || "http://localhost:5000").replace(/\/+$/, "");
 
 /** Normalised error thrown by every API call. */
 export class ApiClientError extends Error {
